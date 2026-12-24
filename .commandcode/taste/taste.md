@@ -1,0 +1,2 @@
+- Keep per-tool setup scripts inside that tool's own folder rather than at the repo root; root-level scripts should only handle top-level files. Confidence: 0.7
+- Commit messages must not name or credit the AI agent (no agent attribution lines or footers). Confidence: 0.8
