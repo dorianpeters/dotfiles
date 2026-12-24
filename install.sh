@@ -2,26 +2,23 @@
 set -euo pipefail
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-MICRO_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/micro"
 
-mkdir -p "$MICRO_CONFIG_DIR"
-
-echo "Linking micro configuration to $MICRO_CONFIG_DIR..."
-for file in settings.json bindings.json init.lua; do
-    target="$MICRO_CONFIG_DIR/$file"
-    source="$DOTFILES_DIR/micro/$file"
-    if [ -f "$source" ]; then
-        if [ -e "$target" ] || [ -L "$target" ]; then
-            if [ -L "$target" ] && [ "$(readlink -f "$target")" = "$(readlink -f "$source")" ]; then
-                echo "  Already linked: $file"
-                continue
-            fi
-            echo "  Backing up existing $file to ${file}.bak"
-            mv "$target" "${target}.bak"
-        fi
-        ln -s "$source" "$target"
-        echo "  Linked: $file -> $source"
+link() {
+    local source="$DOTFILES_DIR/$1"
+    local target="$2"
+    mkdir -p "$(dirname "$target")"
+    if [ -L "$target" ] && [ "$(readlink -f "$target")" = "$(readlink -f "$source")" ]; then
+        echo "Already linked: $target"
+        return
     fi
-done
+    if [ -e "$target" ] || [ -L "$target" ]; then
+        echo "Backing up existing $target to ${target}.bak"
+        mv "$target" "${target}.bak"
+    fi
+    ln -s "$source" "$target"
+    echo "Linked: $target -> $source"
+}
 
-echo "Micro setup complete!"
+link "AGENTS.md" "$HOME/AGENTS.md"
+
+echo "Dotfiles setup complete!"

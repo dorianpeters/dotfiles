@@ -49,10 +49,16 @@ This repository contains a streamlined, productive configuration for the [micro]
 
 ### Installation / Linking
 
-To link this configuration to your local micro editor:
+Link the top-level files (currently `AGENTS.md` → `~/AGENTS.md`):
 
 ```bash
 ./install.sh
 ```
 
-This creates symbolic links from `micro/` in this repository to `~/.config/micro/`, backing up any existing configuration files.
+Each tool keeps its own installer inside its directory. To link the micro configuration to `~/.config/micro/`:
+
+```bash
+./micro/install.sh
+```
+
+Both scripts back up any existing target files before creating symlinks.
