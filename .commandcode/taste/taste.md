@@ -1,3 +1,4 @@
 - Keep per-tool setup scripts inside that tool's own folder rather than at the repo root; root-level scripts should only handle top-level files. Confidence: 0.7
 - Keep tool-specific documentation inside that tool's directory; the root README should stay a tool-agnostic overview of the whole dotfiles repo rather than focused on one tool. Confidence: 0.7
 - Commit messages must not name or credit the AI agent (no agent attribution lines or footers). Confidence: 0.9
+- Prefers to review proposed ideas/changes before any file edits are made; ask before editing. Confidence: 0.6

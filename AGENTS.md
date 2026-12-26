@@ -1,13 +1,21 @@
 ## CLI Tooling
 
-Prefer these non-interactive CLI tools over standard POSIX equivalents (no pagers or TUIs):
+- Prefer `ast-grep` over `sed`/`awk` for syntax-aware search and edits.
+- Tools referenced here (`rg`, `fd`, `ast-grep`, `jq`, `gh`) must be installed (`scoop`/`winget` on Windows) rather than assumed to be on `PATH`.
 
-- **`rg` (ripgrep):** Use instead of `grep` (respects `.gitignore`). Use `rg -l` to list matching files first and `-t <lang>` to filter.
-- **`fd`:** Use instead of `find` (e.g., `fd -e ts "auth"`).
-- **`ast-grep`:** Use instead of regex/`sed` for syntax-aware search and refactors (e.g., `ast-grep -p 'oldFn($A)' -r 'newFn($A)' -U`).
-- **`jq`:** Use to inspect or slice JSON files/outputs instead of reading whole files or writing throwaway scripts.
-- **`gh`:** Use for GitHub PRs, issues, and CI logs (`gh pr diff`, `gh pr view --comments`, `gh run view --log-failed`).
+## Shell
+
+- On Windows, use PowerShell 5.1-compatible syntax (no `&&`, `||`, `?:`, `??`, `?.`); prefer Git Bash when POSIX syntax is needed.
+- On Unix, use bash with `set -euo pipefail` in scripts.
 
 ## Commit Messages
 
+- Use imperative mood.
 - Never name or credit the AI agent in commit messages (no attribution lines or footers).
+
+## Dotfiles Repo
+
+- `AGENTS.md` is symlinked to `~/AGENTS.md` and loaded globally into every session — keep it short.
+- A new tool gets its own directory with its config, `install.sh`, and `README.md`, and is listed in the root `README.md`.
+- Installers must be idempotent, back up existing targets before overwriting, and use `set -euo pipefail`.
+- Never commit secrets or tokens.
